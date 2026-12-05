@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Profile Myeongjo';
-  src: url('reading.woff2') format('woff2');
+  src: url('reading.woff2?v=wave1') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -127,7 +127,7 @@ summary:focus-visible {
 }
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(124px, 17vw, 198px);
+  grid-template-columns: minmax(0, 1fr) clamp(138px, 19vw, 218px);
   align-items: center;
   column-gap: 24px;
   padding: clamp(39px, 5vw, 74px) clamp(10px, 4vw, 64px) clamp(38px, 4.6vw, 69px) 0;
@@ -178,7 +178,6 @@ h1 {
 .metadata dt,
 .speaker,
 .source-label,
-.writing small,
 .footer-inner h2 {
   font-size: 13px;
   line-height: 1.4;
@@ -455,42 +454,217 @@ mark,
   margin-top: 14px;
   padding-block: 4px;
 }
-.writing ul {
-  list-style: none;
-  padding: 0;
+.portrait-figure {
+  position: relative;
+  min-width: 0;
 }
-.writing li + li {
-  border-top: 1px solid var(--rule);
-}
-.writing li a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
-}
-.writing li:first-child a {
-  padding-top: 0;
-}
-.writing li:last-child a {
-  padding-bottom: 0;
-}
-.writing small {
+.portrait-figure picture {
   display: block;
-  font-size: 12px;
-  margin-bottom: 3px;
 }
-.writing strong {
-  font-size: clamp(17px, 1.36vw, 20px);
-  font-weight: 550;
-  line-height: 1.45;
-  letter-spacing: -0.045em;
+.playback {
+  position: absolute;
+  inset: auto -16px -7px auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--soft);
 }
-.writing li a:hover strong {
+.playback-icon {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: var(--paper);
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+}
+.playback-icon::after {
+  content: '';
+  width: 3px;
+  height: 7px;
+  border-inline: 1.5px solid currentColor;
+}
+.playback[data-playing='false'] .playback-icon::after {
+  border: 0;
+  width: 7px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+}
+.playback:hover .playback-icon {
+  color: var(--ink);
+  border-color: currentColor;
+}
+
+.journal {
+  align-items: start;
+}
+.journal-head {
+  position: sticky;
+  top: 28px;
+}
+.journal-deck,
+.entry > p:not(.entry-type) {
+  font-size: 16px;
+  line-height: 1.78;
+  letter-spacing: -0.026em;
+}
+.journal-deck {
+  margin: 14px 0 21px;
+  color: var(--soft);
+  max-width: 19em;
+}
+.journal-index {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.journal-index a {
+  font-size: 14px;
+  color: var(--soft);
+  padding-block: 4px;
+}
+.journal-index a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  color: var(--ink);
+}
+.entry {
+  scroll-margin-top: 24px;
+}
+.entry + .entry {
+  border-top: 1px solid var(--rule);
+  margin-top: 32px;
+  padding-top: 30px;
+}
+.entry-type {
+  font-size: 13px;
+  color: var(--accent);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.entry h3 {
+  font: 400 clamp(23px, 2vw, 30px) / 1.45 var(--serif);
+  letter-spacing: -0.05em;
+  margin-bottom: 12px;
+}
+.entry > p + p {
+  margin-top: 8px;
+}
+.benchmark {
+  margin: 19px 0;
+  padding: 18px 20px;
+  background: var(--wash);
+  border-radius: 5px;
+}
+.benchmark figcaption {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.measure {
+  display: grid;
+  grid-template-columns: 125px 1fr 4.2em;
+  gap: 12px;
+  align-items: center;
+  margin-block: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.measure strong {
+  white-space: nowrap;
+  text-align: right;
+  font: 500 15px/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  height: 5px;
+  background: #dedbd0;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.measure + .measure .track i {
+  background: #817d71;
+}
+.benchmark small {
+  display: block;
+  margin-top: 13px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 11px;
+}
+.entry-links a {
+  font-size: 14px;
+  font-weight: 550;
+  padding-block: 5px;
+  text-decoration: underline;
+  text-decoration-color: #aaa699;
   text-underline-offset: 4px;
 }
+.entry-links a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.journal-end {
+  border-top: 1px solid var(--rule);
+  margin-top: 30px;
+  padding-top: 16px;
+}
+@media (max-width: 670px) {
+  .journal-head {
+    position: static;
+  }
+  .journal-deck {
+    max-width: none;
+    margin: 8px 0 12px;
+  }
+  .journal-index {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    padding-block: 6px 10px;
+    border-block: 1px solid var(--rule);
+  }
+  .journal-index a {
+    font-size: 13px;
+  }
+  .playback {
+    right: -9px;
+    bottom: -9px;
+    width: 32px;
+    height: 32px;
+  }
+  .playback-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .entry + .entry {
+    margin-top: 26px;
+    padding-top: 23px;
+  }
+  .benchmark {
+    padding: 15px;
+  }
+  .measure {
+    grid-template-columns: clamp(98px, 28vw, 115px) 1fr 4.2em;
+    gap: 7px;
+    font-size: 13px;
+  }
+}
+
 footer {
   background: #eeede6;
   border-top: 1px solid var(--rule);
@@ -574,7 +748,7 @@ footer {
     font-size: 13px;
   }
   .intro {
-    grid-template-columns: minmax(0, 1fr) clamp(90px, 21vw, 122px);
+    grid-template-columns: minmax(0, 1fr) clamp(100px, 25vw, 135px);
     gap: 9px 12px;
     padding-block: 25px 27px;
   }
@@ -593,7 +767,7 @@ footer {
   .name-line span {
     font-size: clamp(18px, 4.8vw, 23px);
   }
-  .portrait {
+  .portrait-figure {
     grid-column: 2;
     grid-row: 1;
   }
@@ -668,20 +842,11 @@ footer {
     display: none;
   }
   .story h2,
-  .writing h2 {
+  .journal h2 {
     font-size: 26px;
   }
   .story .section-label {
     margin-bottom: 6px;
-  }
-  .writing > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .writing .inline-link {
-    margin: 0;
   }
   .footer-inner {
     align-items: flex-start;
