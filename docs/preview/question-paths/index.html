@@ -2,187 +2,191 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#101416" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
     <meta name="robots" content="noindex" />
-    <title>질문에서 근거까지 · 황현준</title>
+    <title>황현준 · 은행에서 AI 에이전트를 만듭니다</title>
     <meta
       name="description"
-      content="은행에서 AI 에이전트를 만드는 황현준입니다. 두 가지 질문으로 에이전트의 동작을 살펴보세요."
+      content="은행 영업점에서 AI 개발팀까지. 황현준이 만든 업무 에이전트의 도구 선택과 답변 평가를 직접 살펴보세요."
     />
     <link rel="icon" href="../../profile.png" />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="main.js"></script>
+    <link rel="preload" as="image" href="archive.jpg" />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="studio.js"></script>
   </head>
   <body>
     <a class="skip" href="#intro">본문으로 이동</a>
-    <header class="mast shell" id="top">
-      <a class="brand" href="#top" aria-label="SolvEvolve 처음으로"
-        ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>SolvEvolve</a
-      >
-      <nav aria-label="주 메뉴">
-        <a href="#work">프로젝트</a><a href="#story">이야기</a><a href="#notes">개발 기록</a>
-      </nav>
-      <details class="mobile-menu">
-        <summary>메뉴</summary>
-        <nav aria-label="모바일 메뉴">
-          <a href="#work">프로젝트</a><a href="#story">이야기</a><a href="#notes">개발 기록</a>
+    <header class="topbar" id="top">
+      <div class="wrap bar-inner">
+        <a class="brand" href="#top" aria-label="SolvEvolve 처음으로"
+          ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SolvEvolve</a
+        >
+        <nav class="desktop-nav" aria-label="주 메뉴">
+          <a href="#work">프로젝트</a><a href="#story">소개</a><a href="#notes">개발 기록</a>
         </nav>
-      </details>
-      <a class="mail-pill" href="#contact">연락하기</a>
+        <details class="mobile-menu">
+          <summary>메뉴</summary>
+          <nav aria-label="모바일 메뉴">
+            <a href="#work">프로젝트</a><a href="#story">소개</a><a href="#notes">개발 기록</a>
+          </nav>
+        </details>
+        <a class="contact-link" href="#contact">연락하기</a>
+      </div>
     </header>
     <main>
-      <section class="opening shell" id="intro" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="intro-copy">
-            <div class="byline">
-              <img src="../../profile.png" alt="" width="39" height="39" />
-              <div><b>황현준</b><span>AI 에이전트 개발자</span></div>
+      <section class="hero wrap" id="intro" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="person">
+            <img src="../../profile.png" alt="" width="44" height="44" /><b>황현준</b
+            ><span lang="en">Rion Hwang</span>
+          </div>
+          <h1 id="hero-title">
+            은행에서<br /><span class="blue"><em lang="en">AI</em> 에이전트를</span><br />만듭니다.
+          </h1>
+          <p class="lede">
+            직원이 규정을 묻거나 지점 실적을 확인할 때,<br class="wide" />
+            알맞은 문서와 데이터를 찾아주는 도구를 만듭니다.
+          </p>
+          <a class="primary-link" href="#work">MOLI GPT 개발기</a>
+        </div>
+        <fieldset class="exhibit">
+          <legend class="sr-only">MOLI GPT 도구 체험 · 질문 선택</legend>
+          <div class="exhibit-head">
+            <p>질문을 골라 보세요</p>
+            <div class="segmented">
+              <label
+                ><input type="radio" name="path" value="doc" checked /><span>규정 질문</span></label
+              >
+              <label><input type="radio" name="path" value="data" /><span>실적 질문</span></label>
             </div>
-            <h1 id="hero-title">질문에서<br /><em>근거까지.</em></h1>
-            <p class="lede">
-              은행 영업점에서 일하다 개발자가 됐습니다.<br class="desktop" />
-              지금은 은행 직원의 질문에 답하는 AI 에이전트를 만듭니다.
+          </div>
+          <div class="object-stage">
+            <img
+              class="object archive"
+              src="archive.jpg"
+              width="1080"
+              height="720"
+              alt=""
+              fetchpriority="high"
+            />
+            <img class="object abacus" src="abacus.jpg" width="1080" height="720" alt="" />
+          </div>
+          <div class="object-caption" aria-live="polite" aria-atomic="true">
+            <div class="caption-doc">
+              <span class="tool-name">문서 검색</span>
+              <p>“이 대출엔 어떤 규정이 적용되나요?”</p>
+              <span class="tool-detail">근거 <b>해당 규정의 원문 조항</b></span>
+            </div>
+            <div class="caption-data">
+              <span class="tool-name">데이터 조회</span>
+              <p>“지난달 우리 지점 실적은 얼마인가요?”</p>
+              <span class="tool-detail">근거 <b>지점·기간별 실적 집계</b></span>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+      <section id="work" class="work" aria-labelledby="work-title">
+        <div class="work-grid wrap">
+          <div class="work-copy">
+            <p class="section-label">
+              대표 프로젝트 <span class="label-rule"></span> 2025.11 사내 출시
+            </p>
+            <h2 id="work-title" lang="en">MOLI GPT</h2>
+            <h3>답이 틀리면, 어디부터 고칠까요?</h3>
+            <p>
+              은행 직원용 질의응답 시스템에 업무 도구를 연결했습니다. 운영하면서 맞는 문서를
+              찾았는지와 그 문서에 맞게 답했는지를 나누어 평가했습니다.
             </p>
           </div>
-          <div class="visual" aria-label="선택한 질문의 도구 경로">
-            <canvas id="threads" aria-hidden="true"></canvas>
-            <span class="pin inlet" aria-hidden="true">질문</span>
-            <span class="pin doc" aria-hidden="true">문서 검색</span>
-            <span class="pin db" aria-hidden="true">데이터 조회</span>
-            <button
-              id="motion"
-              class="motion"
-              type="button"
-              aria-label="움직임 일시정지"
-              title="움직임 일시정지"
-              hidden
-            >
-              <span class="motion-icon" aria-hidden="true"></span>
-            </button>
-          </div>
-        </div>
-        <noscript
-          ><style>
-            .console {
-              display: none !important;
-            }
-          </style>
-          <p class="still-caption">
-            규정 질문은 문서 검색으로, 실적 질문은 데이터 조회로 이어집니다.
-          </p></noscript
-        >
-        <div class="console">
-          <fieldset id="questions">
-            <legend>질문을 골라 보세요</legend>
-            <div class="choices">
-              <label
-                ><input type="radio" name="path" value="doc" checked /><span
-                  >어떤 대출 규정이 적용되나요?</span
-                ></label
-              >
-              <label
-                ><input type="radio" name="path" value="data" /><span
-                  >지난달 우리 지점 실적은요?</span
-                ></label
-              >
+          <fieldset class="review">
+            <legend class="sr-only">평가 예시 선택</legend>
+            <div class="review-head">
+              <strong>평가 예시</strong>
+              <div class="segmented">
+                <label
+                  ><input type="radio" name="eval" value="retrieval" checked /><span
+                    >검색 오류</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="eval" value="answer" /><span>답변 오류</span></label
+                >
+              </div>
+            </div>
+            <div class="paper">
+              <span class="paper-caption">예시 질문</span>
+              <h4>“사내 교육 신청은 언제까지인가요?”</h4>
+              <div class="example-output" aria-live="polite" aria-atomic="true">
+                <dl class="eval-retrieval">
+                  <div>
+                    <dt>검색한 문서</dt>
+                    <dd><mark>교육장 위치 안내</mark></dd>
+                  </div>
+                  <div>
+                    <dt>고칠 부분</dt>
+                    <dd>신청 기한이 적힌 문서가 필요합니다. 먼저 검색 결과를 점검합니다.</dd>
+                  </div>
+                </dl>
+                <dl class="eval-answer">
+                  <div>
+                    <dt>찾아낸 원문</dt>
+                    <dd>“금요일 <mark>오후 5시</mark>에 마감합니다.”</dd>
+                  </div>
+                  <div>
+                    <dt>생성한 답변</dt>
+                    <dd>
+                      “금요일까지 신청하세요.” 마감 시각이 빠졌습니다. 답변이 원문을 충실히 담았는지
+                      점검합니다.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </fieldset>
-          <div class="answer" role="status">
-            <span>답변에 쓰는 근거</span><strong id="evidence">해당 규정의 원문 조항</strong>
-          </div>
         </div>
       </section>
-      <section class="work" id="work" aria-labelledby="work-title">
-        <div class="shell work-grid">
-          <div class="work-story">
-            <p class="eyebrow">은행 업무 에이전트 <span>·</span> 2025.11 사내 출시</p>
-            <h2 id="work-title" lang="en">MOLI GPT<span>.</span></h2>
-            <p class="project-lead">답이 틀렸을 때,<br />어디부터 고쳐야 할까요?</p>
-            <p class="body-copy">
-              사내 질의응답 시스템을 업무 도구를 호출하는 에이전트로 확장했습니다. 운영하면서 같은 오답도
-              원인이 다르다는 걸 배웠습니다. 그래서 검색과 답변을 나누어 평가했습니다.
-            </p>
-          </div>
-          <div class="case-list">
-            <article class="case-step">
-              <span class="step-mark" aria-hidden="true"><i></i></span>
-              <div>
-                <p class="case-tag">도구 선택</p>
-                <h3>질문의 성격을 가릅니다.</h3>
-                <p>
-                  규정을 묻는 질문에는 문서 검색을, 지점 실적을 묻는 질문에는 데이터 조회를 연결합니다.
-                </p>
-              </div>
-            </article>
-            <article class="case-step">
-              <span class="step-mark" aria-hidden="true"><i></i></span>
-              <div>
-                <p class="case-tag">검색 평가</p>
-                <h3>맞는 문서를 찾았을까요?</h3>
-                <p>
-                  직원이 물은 내용에 답할 수 있는 규정이 검색 결과에 담겼는지 확인합니다. 엉뚱한 규정이
-                  나왔다면 검색부터 살펴봅니다.
-                </p>
-              </div>
-            </article>
-            <article class="case-step">
-              <span class="step-mark" aria-hidden="true"><i></i></span>
-              <div>
-                <p class="case-tag">답변 평가</p>
-                <h3>근거에 맞게 답했을까요?</h3>
-                <p>
-                  문서는 맞게 찾았어도 예외 조항을 빠뜨릴 수 있습니다. 답변을 원문과 대조해 어느 단계에서
-                  의미가 달라졌는지 봅니다.
-                </p>
-              </div>
-            </article>
-          </div>
+      <section id="story" class="story wrap" aria-labelledby="story-title">
+        <div>
+          <p class="section-label">황현준의 이야기</p>
+          <h2 id="story-title">영업점에서<br /> 개발팀까지.</h2>
+        </div>
+        <div class="story-body">
+          <p>
+            영업점에서는 숫자 하나를 찾으려고 대시보드의 조건을 하나씩 바꿨습니다. 개발팀에 와서는
+            그 화면 뒤에서 데이터가 어떻게 흘러가는지 배웠습니다.
+          </p>
+          <p>
+            기관 고객 관리 시스템을 만들고, One DW 전환 때는 옮긴 데이터를 검증했습니다. 지금도
+            에이전트가 이상한 답을 내놓으면 그 답이 어디서 왔는지 거슬러 올라갑니다.
+          </p>
+          <a class="text-link" href="../../">전체 프로필 읽기</a>
         </div>
       </section>
-      <section class="story" id="story" aria-labelledby="story-title">
-        <div class="shell story-grid">
-          <div>
-            <p class="eyebrow">황현준의 이야기</p>
-            <h2 id="story-title">영업점에서<br /><em>개발팀까지.</em></h2>
-          </div>
-          <div class="story-copy">
-            <p>
-              영업점에서는 필요한 숫자를 찾으려고 대시보드를 열고 조건을 하나씩 걸었습니다. 개발팀에
-              와서는 그 화면 뒤에서 데이터가 어떻게 흘러가는지 배웠습니다.
-            </p>
-            <p>
-              기관 고객 관리 시스템을 만들고, One DW 전환 때는 옮긴 데이터를 검증했습니다. 지금도
-              에이전트가 이상한 답을 내놓으면 그 답이 어디서 왔는지 거슬러 올라갑니다.
-            </p>
-            <a class="inline-link" href="../../">전체 프로필 보기</a>
-          </div>
-        </div>
-      </section>
-      <section class="notes shell" id="notes" aria-labelledby="notes-title">
+      <section id="notes" class="notes wrap" aria-labelledby="notes-title">
         <div class="notes-head">
           <h2 id="notes-title">개발 기록</h2>
-          <a class="inline-link" href="https://ai-dev.selfdeveloper01.com/">전체 글</a>
+          <a class="text-link" href="https://ai-dev.selfdeveloper01.com/">전체 글</a>
         </div>
         <ul>
           <li>
             <a href="https://ai-dev.selfdeveloper01.com/posts/korean-search-embeddings/"
-              ><span class="note-type">검색 평가</span
-              ><span class="note-title">한국어 문서 검색에 임베딩을 섞으면 좋아질까?</span
+              ><span class="topic">검색 평가</span
+              ><strong>한국어 문서 검색에 임베딩을 섞으면 좋아질까?</strong
               ><time datetime="2026-12-05">2026.12.05</time></a
             >
           </li>
           <li>
             <a href="https://ai-dev.selfdeveloper01.com/posts/hwp-parser-benchmark/"
-              ><span class="note-type">문서 파싱</span
-              ><span class="note-title">RAG에 넣을 HWP 문서, 어떤 파서로 읽을까?</span
+              ><span class="topic">문서 파싱</span
+              ><strong>RAG에 넣을 HWP 문서, 어떤 파서로 읽을까?</strong
               ><time datetime="2026-12-04">2026.12.04</time></a
             >
           </li>
           <li>
             <a href="https://ai-dev.selfdeveloper01.com/posts/korean-docs-mcp/"
-              ><span class="note-type">MCP</span
-              ><span class="note-title">Claude가 내 컴퓨터의 HWP 공문서를 검색하게 만들기</span
+              ><span class="topic">MCP</span
+              ><strong>Claude가 내 컴퓨터의 HWP 공문서를 검색하게 만들기</strong
               ><time datetime="2026-12-04">2026.12.04</time></a
             >
           </li>
@@ -190,15 +194,15 @@
       </section>
     </main>
     <footer id="contact">
-      <div class="shell footer-inner">
+      <div class="wrap footer-inner">
         <div>
           <h2>연락처</h2>
           <a class="address" href="mailto:rionhwang@gmail.com">rionhwang@gmail.com</a>
         </div>
-        <div class="social">
+        <nav aria-label="연락처 및 이동">
           <a href="https://github.com/RionHwang0">GitHub</a
           ><a href="https://www.linkedin.com/in/rionhwang/">LinkedIn</a><a href="#top">맨 위로</a>
-        </div>
+        </nav>
       </div>
     </footer>
   </body>
